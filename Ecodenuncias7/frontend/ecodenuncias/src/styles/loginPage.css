@@ -1,0 +1,105 @@
+/* Eliminar márgenes y scroll del body y html */
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* evita el scroll extra */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Contenedor principal: fondo completo */
+.login-container {
+  height: 100vh;
+  width: 100vw;
+  background-image: url("../assets/fondo.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Tarjeta central */
+.login-card {
+  background: rgba(255, 255, 255, 0.5);
+  padding: 2rem 3rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  width: 400px;
+  text-align: center;
+}
+
+/* Logo */
+.logo {
+  width: 140px;
+  margin-bottom: 2px;
+}
+
+/* Título */
+h2 {
+  color: #2e7d32;
+  margin-bottom: 20px;
+}
+
+/* Campos de entrada */
+.input-field {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: rgba(46, 125, 50, 0.15);
+  color: #333;
+  outline: none;
+}
+
+/* Botón */
+.login-button {
+  width: 150px;
+  background-color: #2e7d32;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.login-button:hover {
+  background-color: #1b5e20;
+}
+
+/* Enlaces */
+.links {
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+.links1 {
+  margin-top: 10px;
+  margin: 10px;
+  font-size: 15px;
+}
+
+.links a {
+  color: #2e7d32;
+  text-decoration: none;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}
+
+.links1 a:hover {
+  text-decoration: underline;
+}
+
+/* Footer dentro de la card */
+.footer {
+  margin-top: 20px;
+  font-size: 13px;
+  color: #555;
+}

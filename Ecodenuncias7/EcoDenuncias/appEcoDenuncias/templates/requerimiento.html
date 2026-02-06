@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Requerimientos Ciudadanos</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      background-color: #f6f8fa;
+      font-family: Arial, sans-serif;
+    }
+    h2 {
+      color: #006400;
+      margin-top: 30px;
+      text-align: center;
+    }
+    .contenedor {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      max-width: 700px;
+      margin: 30px auto;
+    }
+    .detalles {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      margin-top: 20px;
+    }
+    button, .btn {
+      background-color: #006400;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+    button:hover, .btn:hover {
+      background-color: #228b22;
+    }
+    select, input {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>📋 Requerimientos Ciudadanos</h2>
+
+  <div class="contenedor">
+    <label for="accionSelect" class="form-label">Seleccione una acción:</label>
+    <select id="accionSelect" class="form-select" required>
+      <option value="">Seleccione una opción</option>
+      <option value="denuncia">Registrar nueva denuncia</option>
+      <option value="solicitud">Registrar nueva solicitud</option>
+      <option value="radicado">Consultar por número de radicado</option>
+    </select>
+
+    <!-- Campo para escribir el radicado -->
+    <div id="radicadoDiv" style="display:none; margin-top:20px;">
+      <label for="radicado" class="form-label">Ingrese su número de radicado:</label>
+      <input type="text" id="radicado" name="radicado" class="form-control" placeholder="Ej: D-625D490F">
+      <button type="button" id="buscarBtn" class="btn w-100 mt-3">Buscar requerimiento</button>
+    </div>
+  </div>
+
+  <!-- Detalles del requerimiento -->
+  <div id="detallesRadicado" class="detalles" style="display:none;">
+      <h3>🧾 Detalles del Requerimiento</h3>
+      <ul class="list-group">
+        <li class="list-group-item"><strong>Radicado:</strong> <span id="info_radicado"></span></li>
+        <li class="list-group-item"><strong>Tipo:</strong> <span id="info_tipo"></span></li>
+        <li class="list-group-item"><strong>Estado:</strong> <span id="info_estado"></span></li>
+        <li class="list-group-item"><strong>Fecha:</strong> <span id="info_fecha"></span></li>
+        <li class="list-group-item"><strong>Descripción:</strong> <span id="info_descripcion"></span></li>
+        <li class="list-group-item"><strong>Municipio:</strong> <span id="info_municipio"></span></li>
+        <li class="list-group-item" id="info_archivo"></li>
+      </ul>
+
+      <div class="text-center mt-4">
+        <a href="{% url 'crear_requerimiento' %}" class="btn btn-primary">📄 Hacer otra denuncia o solicitud</a>
+      </div>
+  </div>
+
+  <script>
+      const accionSelect = document.getElementById('accionSelect');
+      const radicadoDiv = document.getElementById('radicadoDiv');
+      const buscarBtn = document.getElementById('buscarBtn');
+      const detallesDiv = document.getElementById('detallesRadicado');
+      const radicadoInput = document.getElementById('radicado');
+
+      // Control del menú de acciones
+      accionSelect.addEventListener('change', () => {
+          const accion = accionSelect.value;
+
+          if (accion === 'denuncia') {
+              window.location.href = "{% url 'crear_denuncia' %}";
+          } else if (accion === 'solicitud') {
+              window.location.href = "{% url 'crear_solicitud' %}";
+          } else if (accion === 'radicado') {
+              radicadoDiv.style.display = 'block';
+          } else {
+              radicadoDiv.style.display = 'none';
+              detallesDiv.style.display = 'none';
+          }
+      });
+
+      // Buscar detalles del requerimiento existente
+      document.getElementById('buscarBtn').addEventListener('click', async () => {
+        const radicado = document.getElementById('radicadoInput').value.trim();
+        const detallesDiv = document.getElementById('detalles');
+
+        if (!radicado) {
+            alert('⚠️ Ingresa un número de radicado.');
+            return;
+        }
+
+        try {
+            const response = await fetch(`confirmacion/?radicado=${radicado}`);
+            const data = await response.json();
+
+            if (response.ok) {
+            document.getElementById('info_radicado').textContent = data.radicado || '—';
+            document.getElementById('info_tipo').textContent = data.tipo || '—';
+            document.getElementById('info_estado').textContent = data.estado || '—';
+            document.getElementById('info_fecha').textContent = data.fecha || '—';
+            document.getElementById('info_descripcion').textContent = data.descripcion || '—';
+            document.getElementById('info_municipio').textContent = data.municipio || '—';
+
+            const infoArchivo = document.getElementById('info_archivo');
+            if (data.archivo) {
+                if (data.archivo.toLowerCase().endsWith('.jpg') || data.archivo.toLowerCase().endsWith('.png')) {
+                infoArchivo.innerHTML = `<strong>Archivo:</strong><br>
+                    <img src="${data.archivo}" alt="Evidencia" style="max-width:400px; border:1px solid #ccc; border-radius:8px;">`;
+                } else {
+                infoArchivo.innerHTML = `<strong>Archivo:</strong>
+                    <a href="${data.archivo}" target="_blank">Descargar archivo</a>`;
+                }
+            } else {
+                infoArchivo.innerHTML = '<em>No hay archivo adjunto.</em>';
+            }
+
+            detallesDiv.style.display = 'block';
+            } else {
+            alert(data.error || "❌ No se encontró ningún requerimiento con ese radicado.");
+            detallesDiv.style.display = 'none';
+            }
+        } catch (error) {
+            alert('⚠️ Error al consultar el radicado.');
+            console.error(error);
+        }
+        });
+  </script>
+
+</body>
+</html>

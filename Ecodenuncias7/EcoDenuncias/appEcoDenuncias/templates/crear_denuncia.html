@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrar Denuncia Ambiental</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f6f8fa;
+      padding: 20px;
+      color: #333;
+    }
+    h2 {
+      color: #006400;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+    textarea, select, input[type="date"], input[type="file"] {
+      width: 100%;
+      max-width: 400px;
+      margin-top: 5px;
+      padding: 6px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #006400;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 18px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background: #228b22;
+    }
+    #status {
+      color: #444;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    .preview {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h2>📸 Registrar denuncia ambiental</h2>
+
+  <form id="denunciaForm" method="POST" enctype="multipart/form-data" action="{% url 'crear_denuncia' %}">
+    {% csrf_token %}
+
+    <!-- Tipo de denuncia -->
+    <label for="denuncia">Tipo de denuncia</label>
+    <select name="nombre_denuncia" id="denuncia" required>
+      <option value="">Selecciona un tipo</option>
+      {% for key, value in denuncias %}
+        <option value="{{ key }}">{{ value }}</option>
+      {% endfor %}
+    </select>
+
+    <!-- Descripción -->
+    <label for="descripcion">Descripción</label>
+    <textarea name="descripcion" id="descripcion" rows="3" required placeholder="Describe brevemente lo ocurrido..."></textarea>
+
+    <!-- Fecha -->
+    <label for="fecha_delito">Fecha del delito</label>
+    <input type="date" name="fecha_delito" id="fecha_delito" readonly required>
+
+    <!-- Municipio -->
+    <label for="municipio">Municipio</label>
+    <select name="municipio" id="municipio" required>
+      <option value="">Selecciona un municipio</option>
+      {% for id, nombre in municipios %}
+        <option value="{{ id }}">{{ nombre }}</option>
+      {% endfor %}
+    </select>
+    <!-- Evidencia -->
+    <label for="archivo">Evidencia (foto o video)</label>
+    <input type="file" name="archivo" id="archivo" accept="image/*" capture="environment">
+    <div class="preview" id="preview"></div>
+
+    <!-- Campos ocultos -->
+    <input type="hidden" name="latitud" id="latitud">
+    <input type="hidden" name="longitud" id="longitud">
+    <input type="hidden" name="direccion" id="direccion">
+
+    <p id="status">Esperando acción...</p>
+    <div id="infoUbicacion"></div>
+    <p>🌍 <a id="osm_link" href="#" target="_blank" rel="noopener">Ver ubicación en OpenStreetMap</a></p>
+
+    <button type="button" id="abrirCamara">📷 Tomar foto</button>
+    <button type="submit">📩 Enviar denuncia</button>
+  </form>
+
+  {% if mensaje_exito %}
+    <div style="background:#d4edda;color:#155724;padding:10px;border-radius:5px;">
+      {{ mensaje_exito }}
+    </div>
+  {% endif %}
+  {% if error %}
+    <div style="background:#f8d7da;color:#721c24;padding:10px;border-radius:5px;">
+      {{ error }}
+    </div>
+  {% endif %}
+
+  <script>
+    (async () => {
+      const status = document.getElementById('status');
+      const latInput = document.getElementById('latitud');
+      const lonInput = document.getElementById('longitud');
+      const dirInput = document.getElementById('direccion');
+      const osmLink = document.getElementById('osm_link');
+      const infoUbicacion = document.getElementById('infoUbicacion');
+      const preview = document.getElementById('preview');
+      const inputCamara = document.getElementById('archivo');
+      const btnCamara = document.getElementById('abrirCamara');
+      const fechaDelito = document.getElementById('fecha_delito');
+      const selectMunicipio = document.getElementById('municipio');
+
+      // 📅 Fecha actual
+      const hoy = new Date().toISOString().split('T')[0];
+      fechaDelito.value = hoy;
+
+      function showStatus(msg) {
+        status.textContent = msg;
+      }
+
+      function updateOsmLink(lat, lon) {
+        osmLink.href = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=18/${lat}/${lon}`;
+        osmLink.textContent = `Ver ubicación en OSM (${lat.toFixed(5)}, ${lon.toFixed(5)})`;
+      }
+
+      async function reverseGeocode(lat, lon) {
+        const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`;
+        const resp = await fetch(url, { headers: { 'Accept': 'application/json' } });
+        return resp.ok ? resp.json() : null;
+      }
+
+      // 📸 Abre cámara y captura foto
+      async function openCameraPrompt() {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+          const video = document.createElement('video');
+          video.autoplay = true;
+          video.playsInline = true;
+          video.style.maxWidth = '300px';
+          video.style.borderRadius = '8px';
+          video.srcObject = stream;
+
+          preview.innerHTML = '';
+          preview.appendChild(video);
+          showStatus('📷 Cámara activada. Toca "Capturar foto" para continuar.');
+
+          const captureButton = document.createElement('button');
+          captureButton.textContent = '📸 Capturar Foto';
+          captureButton.style.marginTop = '10px';
+
+          captureButton.onclick = async () => {
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0);
+            canvas.toBlob(async (blob) => {
+              const file = new File([blob], "evidencia.jpg", { type: "image/jpeg" });
+              const dt = new DataTransfer();
+              dt.items.add(file);
+              inputCamara.files = dt.files;
+
+              preview.innerHTML = `<img src="${URL.createObjectURL(blob)}" style="max-width:300px; border-radius:8px;">`;
+              showStatus('✅ Foto capturada. Obteniendo ubicación...');
+
+              try {
+                // 🌍 Obtener ubicación actual
+                const pos = await new Promise((res, rej) =>
+                  navigator.geolocation.getCurrentPosition(res, rej, { enableHighAccuracy: true, timeout: 10000 })
+                );
+                const lat = pos.coords.latitude;
+                const lon = pos.coords.longitude;
+                latInput.value = lat;
+                lonInput.value = lon;
+
+                updateOsmLink(lat, lon);
+
+                // Buscar dirección y municipio
+                const data = await reverseGeocode(lat, lon);
+                const direccion = data?.display_name || 'Dirección no disponible';
+                dirInput.value = direccion;
+
+                // Detectar nombre de municipio
+                const municipioTexto =
+                  data?.address?.city ||
+                  data?.address?.town ||
+                  data?.address?.village ||
+                  data?.address?.municipality ||
+                  data?.address?.county ||
+                  '';
+
+                if (municipioTexto) {
+                  const normalizar = (str) =>
+                    str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+                  const municipioNormalizado = normalizar(municipioTexto);
+                  let coincidenciaEncontrada = false;
+
+                  const palabrasClave = municipioNormalizado
+                    .split(" ")
+                    .filter(p => !["de", "la", "el", "los", "las", "municipio", "departamento"].includes(p));
+
+                  for (let opt of selectMunicipio.options) {
+                    const textoOpt = normalizar(opt.textContent);
+                    const todasCoinciden = palabrasClave.every(p => textoOpt.includes(p));
+                    const parcial = palabrasClave.some(p => textoOpt.startsWith(p));
+                    if (todasCoinciden || parcial) {
+                      opt.selected = true;
+                      coincidenciaEncontrada = true;
+                      showStatus(`✅ Municipio detectado automáticamente: ${opt.textContent}`);
+                      break;
+                    }
+                  }
+
+                  if (!coincidenciaEncontrada) {
+                    showStatus(`⚠️ No se encontró coincidencia para "${municipioTexto}".`);
+                  }
+                } else {
+                  showStatus('⚠️ No se pudo detectar el municipio.');
+                }
+
+                infoUbicacion.innerHTML = `
+                  <p><b>📅 Fecha:</b> ${hoy}</p>
+                  <p><b>📍 Dirección:</b> ${direccion}</p>
+                  <p><b>🌐 Coordenadas:</b> ${lat.toFixed(5)}, ${lon.toFixed(5)}</p>
+                `;
+              } catch (err) {
+                console.error('Error ubicación:', err);
+                showStatus('⚠️ No se pudo obtener la ubicación.');
+              }
+
+              stream.getTracks().forEach(t => t.stop());
+            }, 'image/jpeg');
+          };
+
+          preview.appendChild(captureButton);
+        } catch (err) {
+          console.error('Error cámara:', err);
+          showStatus('❌ No se pudo acceder a la cámara.');
+        }
+      }
+
+      btnCamara.addEventListener('click', openCameraPrompt);
+    })();
+    document.addEventListener("DOMContentLoaded", () => {
+    // Verifica si el navegador soporta geolocalización
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                // Guarda las coordenadas en los inputs ocultos del formulario
+                document.getElementById("latitud").value = position.coords.latitude;
+                document.getElementById("longitud").value = position.coords.longitude;
+                console.log("Ubicación capturada:", position.coords.latitude, position.coords.longitude);
+            },
+            function(error) {
+                console.warn("No se pudo obtener la ubicación:", error.message);
+            }
+        );
+    } else {
+        console.warn("Geolocalización no soportada por el navegador.");
+    }
+}); 
+  </script>
+</body>
+</html>

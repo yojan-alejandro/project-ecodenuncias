@@ -1,0 +1,169 @@
+/* 🔹 CONTENEDOR PRINCIPAL */
+.solicitudes-container {
+  min-height: 100vh; /* Ocupa toda la altura de la pantalla */
+  background-size: cover; /* La imagen de fondo cubre todo */
+  background-position: center; /* Centra la imagen de fondo */
+  padding: 40px 20px; /* Espaciado interno */
+  display: flex; /* Contenedor flexible */
+  flex-direction: column; /* Elementos en columna */
+  align-items: center; /* Centra horizontalmente */
+  color: #0d3b2e; /* Color de texto */
+  padding-top: 0px; /* Espacio superior (para barra fija) */
+  position: relative; /* Permite posicionar elementos absolutos dentro */
+  backdrop-filter: blur(2px); /* Suaviza el fondo */
+}
+
+/* 🔹 GRID DE TARJETAS */
+.cards-grid {
+  display: grid; /* Usa diseño grid */
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); 
+  /* Crea columnas automáticas de mínimo 260px y máximo adaptable */
+  gap: 25px; /* Espacio entre tarjetas */
+  width: 100%; /* Ocupa todo el ancho disponible */
+  max-width: 1300px; /* Limita el ancho máximo */
+  padding: 10px; /* Espaciado interno */
+}
+
+/* 🔹 TARJETA DE SOLICITUD */
+.card-solicitud {
+  background: rgba(255, 255, 255, 0.65); /* Fondo semitransparente */
+  padding: 25px 20px; /* Espaciado interno */
+  border-radius: 22px; /* Bordes redondeados */
+  text-align: center; /* Centra el texto */
+  box-shadow: 0 6px 18px rgba(0,0,0,0.20); /* Sombra */
+  transition: transform .25s ease, box-shadow .25s ease; /* Animaciones */
+  backdrop-filter: blur(3px); /* Efecto vidrio borroso */
+}
+
+/* Efecto hover para las tarjetas */
+.card-solicitud:hover {
+  transform: translateY(-6px); /* Se levanta visualmente */
+  box-shadow: 0 10px 28px rgba(0,0,0,0.30); /* Más sombra */
+}
+
+/* 🔹 ICONO DE LA TARJETA */
+.icono-solicitud {
+  width: 85px; /* Tamaño del icono */
+  margin-bottom: 15px; /* Espacio inferior */
+}
+
+/* 🔹 TITULO DE LA TARJETA */
+.card-solicitud h3 {
+  margin-bottom: 10px; /* Separación del texto */
+  font-weight: 700; /* Negrita */
+  color: #0d3b2e; /* Color del título */
+}
+
+/* 🔹 TEXTO DE DESCRIPCIÓN */
+.card-solicitud p {
+  font-size: 15px; /* Tamaño del texto */
+  color: #244d3c; /* Color del texto */
+}
+
+/* 🔹 CONTENEDOR DE BOTONES */
+.botones {
+  margin-top: 18px; /* Separación superior */
+  display: flex; /* Coloca los botones en fila */
+  justify-content: center; /* Centra los botones */
+  gap: 10px; /* espacio entre botones */
+}
+
+/* 🔹 ESTILO DE AMBOS BOTONES */
+.btn-requisitos,
+.btn-solicitar {
+  padding: 10px 18px; /* Tamaño del botón */
+  border-radius: 25px; /* Bordes redondeados */
+  border: none; /* Sin borde */
+  cursor: pointer; /* Cursor tipo botón */
+  font-weight: 600; /* Texto seminegrita */
+  font-size: 14px; /* Tamaño del texto */
+  width: 48%; /* Ambos ocupan la mitad del espacio */
+  transition: background .25s ease, transform .25s ease; /* Animación */
+}
+
+/* 🔹 BOTÓN DE REQUISITOS */
+.btn-requisitos {
+  background: #0f5c2c; /* Color verde oscuro */
+  color: white; /* Texto blanco */
+}
+
+/* Hover del botón requisitos */
+.btn-requisitos:hover {
+  background: #0d4b24; /* Verde más oscuro al pasar el mouse */
+}
+
+/* 🔹 BOTÓN SOLICITAR */
+.btn-solicitar {
+  background: #1a8e38; /* Verde más vivo */
+  color: white; /* Texto blanco */
+}
+
+/* Hover del botón solicitar */
+.btn-solicitar:hover {
+  background: #167b30; /* Tono más oscuro */
+}
+
+
+
+/* 🔹 FONDO OSCURO DEL MODAL */
+.modal-bg {
+  position: fixed; /* Siempre visible en la pantalla */
+  inset: 0; /* Ocupa toda el área */
+  background: rgba(0,0,0,.6); /* Fondo semitransparente oscuro */
+  display: flex; /* Centrar modal */
+  justify-content: center;
+  align-items: center;
+}
+
+/* 🔹 CAJA DEL MODAL */
+.modal-contenido {
+  background: white; /* Fondo blanco */
+  padding: 25px; /* Espaciado interno */
+  border-radius: 20px; /* Bordes redondeados */
+  width: 380px; /* Ancho fijo */
+  max-width: 90%; /* Responsivo */
+  text-align: center; /* Texto centrado */
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25); /* Sombra elegante */
+}
+
+/* 🔹 TEXTO DE LOS REQUISITOS */
+.modal-contenido pre {
+  white-space: pre-wrap; /* Respeta saltos de línea */
+  text-align: left; /* Alineado a la izquierda */
+  font-size: 15px; /* Tamaño del texto */
+  line-height: 1.4; /* Altura de línea */
+  background: #f8f8f8; /* Fondo gris claro */
+  padding: 10px; /* Espaciado interno */
+  border-radius: 10px; /* Bordes redondeados */
+  margin-top: 10px; /* Separación */
+}
+
+/* 🔹 BOTÓN PARA CERRAR MODAL */
+.btn-cerrar {
+  background: #1a8e38; /* Verde */
+  color: white; /* Blanco */
+  border: none; /* Sin borde */
+  padding: 10px 18px; /* Tamaño botón */
+  border-radius: 25px; /* Borde redondeado */
+  margin-top: 15px; /* Separación superior */
+  cursor: pointer; /* Cursor de botón */
+  font-weight: 600; /* Negrita */
+  transition: background .25s ease; /* Animación */
+}
+
+/* Hover del botón cerrar */
+.btn-cerrar:hover {
+  background: #15732c; /* Verde más oscuro */
+}
+
+/* 🔹 ANIMACIÓN DE APARICIÓN */
+@keyframes fadeIn {
+  from { 
+    opacity: 0; /* Inicia transparente */
+    transform: scale(.9); /* Más pequeño */
+  }
+  to { 
+    opacity: 1; /* Termina visible */
+    transform: scale(1); /* Tamaño normal */
+  }
+}

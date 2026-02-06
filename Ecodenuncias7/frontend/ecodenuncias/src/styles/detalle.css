@@ -1,0 +1,295 @@
+/* =====================================================
+   1. FONDO Y LAYOUT GENERAL
+   ===================================================== */
+body,
+html {
+    height: 100%;
+    overflow-y: auto;
+}
+
+.fondo-pagina {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+}
+
+/* Encabezado */
+.encabezado-fijo {
+    padding: 8px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+}
+
+.titulo {
+    color: #004d40;
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+.main-content-area-fixed {
+    padding-top: 50px;
+    max-height: 600px;
+    margin: auto;
+}
+
+/* =====================================================
+   2. TARJETA PRINCIPAL
+   ===================================================== */
+.main-details-card {
+    background-color: rgba(130, 130, 130, 0.481);
+    border-radius: 10px;
+    padding: 10px;
+    min-height: auto;
+    margin-top: 40px;
+}
+
+
+
+.titulo-seccion-detalles {
+    font-size: 1.6rem;
+    color: #004d40;
+    font-weight: bold;
+    margin-bottom: 10px;
+    margin-top: -60px;
+    padding-top: 0;
+}
+
+/* =====================================================
+   3. ESTADO
+   ===================================================== */
+.estado-badge {
+    display: inline-block;
+    padding: 1px 1px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    height: 100px;
+    color: white;
+}
+
+.estado-badge.vencida {
+    background: #e53935;
+}
+
+.estado-badge.EnProceso {
+    background: #ff9800;
+}
+
+.estado-badge.resuelta {
+    background: #43a047;
+}
+
+/* =====================================================
+   4. ADJUNTOS (LIMPIO Y UNIFICADO)
+   ===================================================== */
+
+.adjuntos-card {
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 15px;
+    padding: 15px;
+    width: 200px !important;
+    min-height: 220px;      /* ← AJUSTA AQUÍ LA ALTURA */
+    display: flex;
+    left: -20px;
+    align-items: center;
+    border: 2px solid #8bc694;
+    margin-top: 10px !important;   /* 🔼 súbelo más o menos según necesites */
+}
+
+.titulo-adjuntos {
+    margin-top: -10px;       /* ← SUBE O BAJA EL TÍTULO */
+    margin-bottom: 12px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.scroll-content-container {
+    background: white;
+    min-width: 100px !important;
+    min-height: 110px !important;
+    padding: 10px;
+    overflow-y: auto;
+    border-radius: 10px;
+    border: 1px solid #b6d8b6;
+    flex-grow: 1;   /* 🔥 NECESARIO */
+    margin-top: -30px;
+}
+
+
+
+
+/* Botón Adjuntar */
+.btn-adjuntar {
+    background-color: #8a8d8bdd !important;
+    border: none !important;
+    color: white !important;
+    padding: 6px 18px !important;
+    border-radius: 8px !important;
+    font-size: 0.9rem !important;
+    margin-top: -10px !important;
+    align-self: center;
+}
+
+
+.btn-adjuntar:hover {
+    background-color: #71b88f !important;
+}
+
+/* =====================================================
+   5. RADICADO
+   ===================================================== */
+.radicado-info {
+    font-size: 0.9rem;
+    color: #333;
+}
+
+/* =====================================================
+   6. ACTIVIDADES
+   ===================================================== */
+.actividades-card textarea {
+    font-size: 0.85rem;
+    border-radius: 7px;
+}
+
+.btn-agregar {
+    background: #00695c;
+    border: none;
+    padding: 7px 16px;
+    color: white;
+    border-radius: 7px;
+}
+
+.btn-agregar:hover {
+    background: #004d40;
+}
+
+/* =====================================================
+   7. CUSTOM SIZES
+   ===================================================== */
+
+.custom-col {
+    flex: 0 0 auto !important;
+}
+
+.caja-estado {
+    width: 200px !important;
+    height: 350px !important;
+    top: -40px !important;
+    margin: -20px;
+}
+
+.caja-detalles {
+    width: 900px !important;
+    min-height: 220px !important;
+    padding-top: 30px;
+    margin-left: -300px;
+    margin-top: -10px;
+}
+
+.descripcion-input {
+    resize: vertical;        /* Permite agrandar */
+    border-radius: 10px;
+    padding: 10px;
+    border: 1.5px solid #8bc694;
+    background: rgba(255,255,255,0.8);
+    font-size: 1rem;
+    max-height: 80px !important;
+}
+
+.descripcion-input.form-control {
+    min-height: 80px !important;  /* O el tamaño que quieras */
+    height: 40px !important;
+    max-height: 40px !important;
+}
+
+
+
+.caja-actividades {
+    width: 900px !important;
+    min-height: 220px !important;
+    margin-top: 40px;
+    margin-left: -300px !important;
+    padding-top: 5px;
+}
+
+.form-control{
+    min-height: 130px !important;
+}
+
+.actividades-title{
+    font-size: 1rem;
+    margin-top: -0px;
+}
+
+
+
+.btn-agregar{
+    margin-top: -10px;
+    padding: 5px 5px;   /* 🔹 Más grande */
+    font-size: 16px;      /* 🔹 Texto más grande */
+    background-color: #646665c3;
+}
+
+.botones-acciones {
+    display: flex;
+    gap: 10px; /* Espacio entre botones */
+    margin-top: 10px;
+}
+
+
+.btn-agregar{
+    margin-top: -10px;
+    padding: 5px 5px;   /* 🔹 Más grande */
+    font-size: 16px;      /* 🔹 Texto más grande */
+    background-color: #646665c3;
+}
+
+.btn-formato{
+    margin-top: -10px;
+    padding: 5px 5px;   /* 🔹 Más grande */
+    font-size: 16px;      /* 🔹 Texto más grande */
+    background-color: #646665c3;
+}
+.btn-formato:hover {
+    background-color: hsl(148, 59%, 18%);
+}
+
+
+.sub-card {
+    flex-shrink: 0 !important;
+    
+}
+
+/* =====================================================
+   8. RESPONSIVE
+   ===================================================== */
+@media (max-width: 992px) {
+    .main-content-area-fixed {
+        padding-top: 135px;
+    }
+
+    .main-details-card {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .titulo {
+        font-size: 1.1rem;
+    }
+
+    .sub-card {
+        margin-bottom: 15px;
+    }
+}

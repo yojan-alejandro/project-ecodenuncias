@@ -1,0 +1,187 @@
+/* ======== ENLACE LEY ======== */
+.consultas-ley {
+  position: absolute; /* Posiciona el enlace de forma absoluta en la pantalla */
+  top: 10px; /* Separación desde la parte superior */
+  left: 20px; /* Separación desde la izquierda */
+  z-index: 10; /* Se asegura que esté encima de otros elementos */
+}
+
+.ley-link {
+  font-size: 12px; /* Tamaño del texto del enlace */
+  color: #0f3b0f; /* Color del texto */
+  text-decoration: none; /* Sin subrayado */
+  font-weight: bold; /* Texto en negrita */
+}
+
+.ley-link:hover {
+  text-decoration: underline; /* Subrayado cuando el usuario pasa el mouse */
+}
+
+
+/* ======== CONTENEDOR PRINCIPAL ======== */
+.sol-container {
+  width: 100%; /* Ocupa todo el ancho */
+  height: 100vh; /* Ocupa toda la altura visible */
+  padding: 50px 40px; /* Espaciado interno */
+  display: flex; /* Usa flexbox */
+  flex-direction: column; /* Columnas verticales */
+  gap: 25px; /* Separación entre elementos */
+
+  background-image: url("../assets/fondo_verde.jpg"); /* Fondo verde */
+  background-size: cover; /* Cubre todo el área */
+  background-position: center; /* Centra la imagen */
+}
+
+
+/* ======== LOGO SUPERIOR ======== */
+.logo-superior {
+  position: absolute; /* Posición libre en la pantalla */
+  top: 20px; /* Distancia superior */
+  right: 30px; /* Distancia derecha */
+  width: 180px; /* Tamaño del logo */
+}
+
+
+/* ======== TÍTULO PRINCIPAL ======== */
+.consultas-titulo {
+  display: flex; /* Uso de flexbox */
+  align-items: center; /* Centra elementos verticalmente */
+  gap: 15px; /* Espaciado entre icono y texto */
+  margin-top: 20px; /* Margen superior */
+  padding-left: 50px; /* Espaciado desde la izquierda */
+}
+
+.consultas-icono {
+  width: 50px; /* Tamaño del icono principal */
+  height: 50px;
+}
+
+.consultas-titulo h1 {
+  font-size: 42px; /* Tamaño del título */
+  color: #0f3b0f; /* Verde oscuro */
+  font-weight: bold; /* Negrita */
+  text-shadow: 1px 1px 2px #ffffff; /* Sombra ligera */
+}
+
+
+/* ======== TARJETAS ======== */
+.sol-cards {
+  display: flex; /* Define estructura horizontal */
+  justify-content: center; /* Centra horizontalmente */
+  gap: 25px; /* Espacios entre tarjetas */
+  margin-top: 20px; /* Separación del título */
+}
+
+.sol-card {
+  width: 230px; /* Ancho de la tarjeta */
+  height: 110px; /* Alto */
+  background: rgba(255, 255, 255, 0.85); /* Fondo blanco semi-transparente */
+  border-radius: 10px; /* Bordes redondeados */
+  display: flex; /* Flexbox interno */
+  align-items: center; /* Centra verticalmente */
+  gap: 15px; /* Espaciado interno */
+  padding: 15px 20px; /* Espaciado interno */
+  box-shadow: 0px 4px 6px rgba(0,0,0,0.25); /* Sombra */
+  transition: all 0.25s ease; /* Animación */
+}
+
+.sol-card:hover {
+  transform: scale(1.05); /* Agranda un poco al pasar el mouse */
+  cursor: pointer; /* Parece clickeable */
+}
+
+.sol-icon-box {
+  width: 55px; /* Caja del icono */
+  height: 55px;
+  background: #dff3dc; /* Fondo verde claro */
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Centra el icono */
+  border-radius: 6px; /* Bordes redondeados */
+}
+
+.sol-icon {
+  width: 35px; /* Tamaño del icono dentro de la tarjeta */
+}
+
+.sol-info {
+  display: flex;
+  flex-direction: column; /* Información en columna */
+  justify-content: center; /* Centra verticalmente */
+}
+
+.sol-label {
+  font-size: 15px; /* Texto superior */
+  font-weight: bold;
+  color: #0f3b0f; /* Verde */
+}
+
+.sol-number {
+  font-size: 28px; /* Número grande */
+  font-weight: bold;
+  color: #2a2a2a; /* Gris oscuro */
+}
+
+.hamburger-btn {
+  width: 40px; /* Botón hamburguesa */
+  height: 35px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Líneas separadas */
+  cursor: pointer;
+  position: fixed; /* Fijo en pantalla */
+  top: 150px; /* Posición vertical */
+  left: 190px; /* Posición horizontal */
+  z-index: 2100; /* Muy arriba de otros elementos */
+  background: white; /* Fondo blanco */
+  border-radius: 8px; /* Bordes redondeados */
+  box-shadow: 0 0 10px rgba(0,0,0,0.2); /* Sombra */
+}
+
+.hamburger-btn .line {
+  width: 100%; /* Cada línea ocupa todo el ancho */
+  height: 4px; /* Grosor de las líneas */
+  background: #234f23; /* Color verde oscuro */
+  border-radius: 5px; /* Bordes redondeados */
+}
+
+
+/* ======== SECCIÓN MAPA + GRÁFICO ======== */
+.sol-bottom {
+  display: flex; /* Coloca mapa y gráfico lado a lado */
+  justify-content: center; /* Centra horizontalmente */
+  margin-top: 20px; /* Separación respecto a arriba */
+  gap: 35px; /* Espacio entre ambos contenedores */
+}
+
+
+/* MAPA */
+.sol-map {
+  width: 40%; /* Tamaño del mapa */
+  height: 350px;
+  background: rgba(255,255,255,0.7); /* Fondo semi-transparente */
+  backdrop-filter: blur(3px); /* Efecto borroso */
+  border-radius: 12px; /* Bordes redondeados */
+  overflow: hidden; /* Evita que se salga contenido */
+  box-shadow: 0px 4px 8px rgba(0,0,0,0.25); /* Sombra */
+}
+
+
+/* GRÁFICA */
+.sol-chart {
+  width: 45%; /* Tamaño del contenedor del gráfico */
+  height: 350px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 12px;
+  padding: 20px 25px; /* Espaciado interno */
+  box-shadow: 0px 4px 8px rgba(0,0,0,0.25);
+}
+
+.sol-chart h2 {
+  text-align: center; /* Título centrado */
+  font-size: 22px; /* Tamaño del texto */
+  margin-bottom: 10px; /* Separación inferior */
+  color: #083108; /* Verde oscuro */
+  font-weight: bold; /* Negrita */
+}

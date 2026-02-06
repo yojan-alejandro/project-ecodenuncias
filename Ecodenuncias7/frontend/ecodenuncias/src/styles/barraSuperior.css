@@ -1,0 +1,31 @@
+/* Barra superior que contiene el logo y el texto */
+.barra-superior {
+  width: 100%;                /* Ocupa todo el ancho de la pantalla */
+  height: 85px;               /* Altura fija de la barra */
+  display: flex;              /* Activa flexbox para organizar elementos */
+  justify-content: space-between; /* Espacia elementos a los extremos */
+  align-items: flex-start;    /* Alinea elementos arriba */
+  padding: 10px 30px;         /* Espaciado interno (arriba/abajo - laterales) */
+  position: relative;         /* Posiciona elementos internamente si es necesario */
+  z-index: 100;               /* Se asegura de estar encima de otros elementos */
+}
+
+/* Texto superior de leyenda o título */
+.ley-superior {
+  font-size: 16px;            /* Tamaño de letra */
+  font-weight: bold;          /* Negrita */
+  color: #124812;             /* Color verde */
+}
+
+/* Contenedor del logo y la frase */
+.logo-box {
+  display: flex;              /* Flexbox para organizar elementos */
+  flex-direction: column;     /* Acomoda elementos en columna */
+  align-items: flex-end;      /* Los alinea hacia la derecha */
+}
+
+/* Imagen del logo en la barra superior */
+.logo-superior {
+  width: 230px;               /* Tamaño del logo */
+  margin-bottom: -5px;        /* Ajuste para acercarlo a la frase */
+}

@@ -1,0 +1,57 @@
+{% comment %} <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrar Denuncia Ambiental</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f6f8fa;
+      padding: 20px;
+      color: #333;
+    }
+    h2 { color: #006400; }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+    textarea, select, input[type="date"], input[type="file"] {
+      width: 100%;
+      max-width: 400px;
+      margin-top: 5px;
+      padding: 6px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #006400;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 18px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover { background: #228b22; }
+    #status { color: #444; margin-top: 10px; font-size: 14px; }
+    .preview { margin-top: 10px; }
+  </style>
+</head>
+<body>
+{% block content %}
+<div style="text-align:center; margin-top:40px;">
+    <h2>✅ ¡Denuncia registrada exitosamente!</h2>
+    <p><strong>Radicado:</strong> {{ radicado }}</p>
+    <p><strong>Tipo de denuncia:</strong> {{ denuncia.nombre_denuncia }}</p>
+    <p><strong>Descripción:</strong> {{ denuncia.descripcion_denuncia }}</p>
+    <p><strong>Fecha:</strong> {{ denuncia.fecha_creacion|date:"d/m/Y H:i" }}</p>
+
+    <br>
+    <a href="{% url 'crear_denuncia' %}" class="btn btn-primary">Registrar otra denuncia</a>
+</div>
+{% endblock %}
+</body>
+
+ {% endcomment %}

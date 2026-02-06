@@ -1,0 +1,150 @@
+/* Contenedor principal de la página de inicio */
+.inicio-container {
+  background-size: cover;                /* La imagen de fondo se ajusta a toda la pantalla */
+  background-position: center;           /* Centra la imagen de fondo */
+  height: 100vh;                         /* Alto completo del viewport */
+  width: 100%;                           /* Ancho completo */
+  position: relative;                    /* Permite posicionar elementos hijos */
+  display: flex;                         /* Usa flexbox */
+  flex-direction: column;                /* Organiza elementos en columna */
+  justify-content: flex-start;           /* Alinea contenido arriba */
+  padding: 20px;                         /* Espacio interno */
+}
+
+/* ──────────────── 🔹 Barra Superior ──────────────── */
+
+.barra-superior {
+  background: transparent;               /* Sin fondo visible */
+  color: white;                          /* Texto blanco */
+  width: 100%;                           /* Ocupar todo el ancho */
+  padding: 15px 30px;                    /* Espaciado interno */
+  position: absolute;                    /* Posición fija dentro del contenedor */
+  top: 0;                                /* Pegado arriba */
+  left: 0;                               /* Pegado a la izquierda */
+  display: flex;                         /* Usamos flexbox */
+  justify-content: space-between;        /* Elementos a los extremos */
+  align-items: center;                   /* Centrado vertical */
+  z-index: 10;                           /* Se muestra sobre otros elementos */
+}
+
+.ley-text {
+  color: #1C109E;                        /* Color del texto */
+  font-weight: bold;                     /* Negrita */
+  transition: 0.3s;                      /* Transición suave */
+}
+
+.ley-text:hover {
+  color: #1C109E;                        /* Cambio de color en hover */
+  text-decoration: underline;            /* Subrayado */
+}
+
+/* ──────────────── 🔹 Logo ──────────────── */
+
+.logo-section {
+  display: flex;                         /* Flexbox */
+  flex-direction: column;                /* Elementos en columna */
+  align-items: flex-start;               /* Alineados a la izquierda */
+  justify-content: center;               /* Centrado vertical */
+  margin-bottom: 40px;                   /* Espacio inferior */
+  padding-left: 0;                       /* Quitar padding */
+  width: auto;                           /* Solo lo necesario */
+}
+
+.logo-img {
+  width: 550px;                          /* Ancho del logo */
+  max-width: 600px;                      /* Límite máximo */
+  height: auto;                          /* Mantiene proporción */
+  cursor: pointer;                       /* Cursor de mano */
+  transition: transform 0.3s ease, filter 0.3s ease; /* Transición suave */
+}
+
+.logo-img:hover {
+  transform: scale(1.05);                /* Efecto de zoom al pasar el mouse */
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,0.2)); /* Sombra suave */
+}
+
+/* Animación del logo cuando está "activo" */
+@keyframes pulso-suave {
+  0% {
+    transform: scale(1.05);              /* Tamaño inicial */
+  }
+  50% {
+    transform: scale(1.12);              /* Crece */
+  }
+  100% {
+    transform: scale(1.05);              /* Vuelve al inicio */
+  }
+}
+
+.logo-img.activo {
+  animation: pulso-suave 1.8s ease-in-out infinite; /* Aplica la animación */
+  filter: drop-shadow(0 12px 25px rgba(0,0,0,0.8)); /* Sombra más marcada */
+}
+
+
+
+/* ──────────────── 🔹 Cards / Botones ──────────────── */
+
+.cards-container {
+  display: flex;                         /* Flexbox */
+  gap: 25px;                             /* Espacio entre tarjetas */
+  position: static;                      /* Posición normal */
+  justify-content: flex-end;             /* Alinea las tarjetas a la derecha */
+  align-items: center;                   /* Centrado vertical */
+  width: 100%;                           /* Ocupar todo el ancho */
+  margin-top: 60px;                      /* 🔽 Baja las tarjetas */
+  padding-right: 60px;                   /* ➡️ Las mueve más a la derecha */
+}
+
+
+.boton-card {
+  width: 170px;                          /* Ancho */
+  height: 170px;                         /* Alto */
+  background: rgba(255, 255, 255, 0.5); /* Fondo blanco semitransparente */
+  border-radius: 20px;                   /* Esquinas redondeadas */
+  text-decoration: none;                 /* Quita subrayado */
+  color: #0f5c2c;                        /* Color del texto */
+  font-weight: bold;                     /* Negrita */
+  display: flex;                         /* Flexbox */
+  flex-direction: column;                /* Ícono arriba, texto abajo */
+  justify-content: center;               /* Centrado vertical */
+  align-items: center;                   /* Centrado horizontal */
+  transition: 0.8s;                      /* Efecto suave */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.40); /* Sombra */
+}
+
+.boton-card:hover {
+  transform: translateY(-6px);           /* Se eleva al hacer hover */
+  box-shadow: 0 8px 18px rgba(0,0,0,0.35); /* Sombra más fuerte */
+}
+
+.icono-card {
+  width: 60px;                           /* Tamaño del ícono */
+  height: 60px;
+  margin-bottom: 8px;                    /* Separación respecto al texto */
+  object-fit: contain;                   /* Mantiene proporción */
+  color: #0f5c2c;                        /* Color del ícono */
+}
+
+/* ──────────────── 🔹 Responsive ──────────────── */
+
+@media (max-width: 768px) {              /* Para teléfonos y tablets */
+
+  .cards-container {
+    flex-direction: column;              /* Apilar tarjetas */
+    align-items: center;                 /* Centrar */
+    margin-top: 40px;                    /* Separación superior */
+    justify-content: center;             /* Centrado */
+  }
+
+  .logo-section {
+    width: 100%;                         /* Ocupa todo el ancho */
+    text-align: center;                  /* Centrada */
+    align-items: center;                 /* Centrada */
+  }
+
+  .logo-img {
+    width: 180px;                        /* Logo más pequeño */
+    max-width: 180px;
+  }
+}

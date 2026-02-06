@@ -1,0 +1,7 @@
+.scroll {
+  max-height: 400px; /* Altura máxima antes de que aparezca el scroll */
+  overflow-y: auto;  /* Activa el scroll vertical */
+  overflow-x: hidden; /* Oculta el scroll horizontal (opcional) */
+  border: 1px solid #ccc; /* Solo para ver los límites (opcional) */
+  padding: 10px;
+}

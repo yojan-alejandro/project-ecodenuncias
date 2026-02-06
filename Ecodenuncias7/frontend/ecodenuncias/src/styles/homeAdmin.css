@@ -1,0 +1,41 @@
+/* Contenedor principal */
+.home-container {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* Logo centrado */
+.home-logo {
+  width: 750px;
+  max-width: 80%;
+  height: auto;
+  filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.7));
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+/* Barra superior de la Ley */
+.barra-superior {
+  position: absolute;
+  top: 0px;      
+  right: 15px;
+  background: rgba(255, 255, 255, 0);
+  padding: 3px 10px;;
+  z-index: 9999;
+}
+
+.ley-text {
+  font-size: 14px;
+  color: #0d6b32;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* Animación */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

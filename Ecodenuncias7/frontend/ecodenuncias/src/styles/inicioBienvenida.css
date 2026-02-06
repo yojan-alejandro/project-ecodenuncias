@@ -1,0 +1,123 @@
+/* ---------------------------------------------------
+   FONDO GENERAL
+---------------------------------------------------- */
+
+/* Contenedor principal del fondo */
+.fondo-container {
+  width: 100vw;                            /* Ocupa todo el ancho visible del navegador */
+  height: 100vh;                           /* Ocupa todo el alto visible del navegador */
+  background: url("../assets/fondo.png")   /* Imagen de fondo */
+              no-repeat center center;     /* Centrada y sin repetición */
+  background-size: cover;                  /* Ajusta la imagen para cubrir todo el fondo */
+  display: flex;                           /* Permite usar flexbox */
+  justify-content: flex-start;             /* Alinea contenido hacia la izquierda */
+  align-items: center;                     /* Centra verticalmente */
+  padding-left: 4rem;                      /* Espacio izquierdo interno */
+  overflow: hidden;                        /* Evita scroll por desbordes */
+}
+
+/* ---------------------------------------------------
+   CONTENIDO PRINCIPAL (Logo + Tarjetas)
+---------------------------------------------------- */
+
+/* Contenedor general del contenido */
+.contenido {
+  margin-top: 4.5rem;                      /* Espacio superior */
+  display: flex;                           /* Activación de flexbox */
+  justify-content: flex-start;             /* Alineación hacia la izquierda */
+  align-items: flex-start;                 /* Alinea hacia arriba */
+  gap: 3rem;                               /* Espacio horizontal entre elementos */
+  margin-top: 4.5rem;                      /* (Repetido) Margen superior */
+}
+
+/* ---------------------------------------------------
+   SECCIÓN DEL LOGO
+---------------------------------------------------- */
+
+/* Contenedor del logo */
+.logo-section {
+  display: flex;                           /* Activa flexbox */
+  flex-direction: column;                  /* Coloca elementos en columna */
+  align-items: center;                     /* Centrado horizontal */
+}
+
+/* Imagen del logo */
+.logo-img {
+  width: 280px;                            /* Tamaño del logo */
+  cursor: pointer;                         /* Cambia cursor al pasar */
+  transition: transform 0.5s ease;         /* Suaviza animación */
+}
+
+/* Efecto al pasar el mouse por el logo */
+.logo-img:hover {
+  transform: scale(1.15) rotate(2deg);     /* Aumenta tamaño y gira levemente */
+}
+
+/* Clase usada para animar desde React */
+.logo-animado {
+  transition: transform 0.6s ease;         /* Animación suave al transform */
+}
+
+/* Estado cuando el logo está activo (clic) */
+.logo-animado.activo {
+  transform: rotate(15deg) scale(1.2);     /* Rotación y aumento */
+}
+
+/* ---------------------------------------------------
+   TARJETA DE BIENVENIDA A LA DERECHA
+---------------------------------------------------- */
+
+/* Estilo de la tarjeta de bienvenida */
+.bienvenida {
+  max-width: 650px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(18px);
+  border-radius: 20px;
+  padding: 2.2rem 2.5rem;
+  color: #1a1a1a;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+  text-align: justify;
+  margin-top: 1rem;
+  transform: translateX(80px);
+  transition: all 0.2s ease;
+
+  /* ⭐ AGREGADO PARA CENTRAR EL BOTÓN ⭐ */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Efecto hover en la tarjeta */
+.bienvenida:hover {
+  background: rgba(255, 255, 255, 0.15);   /* La hace más transparente al pasar */
+  transform: translateX(80px) scale(1.00); /* Mantiene desplazamiento y escala */
+}
+
+/* ---------------------------------------------------
+   BOTÓN DE INGRESAR
+---------------------------------------------------- */
+
+/* Estilo del botón */
+.btn-ingresar {
+  display: block;
+  margin-top: 1.8rem;                      /* Espaciado superior */
+  padding: 0.7rem 2.2rem;                  /* Tamaño del botón */
+  font-size: 1.15rem;                      /* Tamaño del texto */
+  font-weight: 600;                        /* Grosor del texto */
+  background-color: #275719;               /* Color de fondo verde oscuro */
+  color: white;                            /* Texto blanco */
+  border: none;                            /* Sin borde */
+  border-radius: 8px;                      /* Bordes redondeados */
+  cursor: pointer;                         /* Cursor tipo mano */
+  transition: background 0.25s ease,       /* Animación del color */
+              transform 0.25s ease;        /* Animación del movimiento */
+  margin-top: 100px;                       /* Empuja el botón hacia abajo */
+    align-self: center;  
+}
+
+/* Hover del botón */
+.btn-ingresar:hover {
+  background-color: #2bbef5;               /* Cambia a azul al pasar el mouse */
+  transform: translateY(-1px);             /* Eleva ligeramente el botón */
+}

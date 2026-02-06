@@ -1,0 +1,160 @@
+/* Fondo general */
+.forgot-container {
+  width: 100vw;
+  height: 100vh;
+  background-image: url("../assets/fondo.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Tarjeta */
+.forgot-card {
+  background-color: rgba(255, 255, 255, 0.5);
+  padding: 1.8rem 3rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  width: 400px;
+  text-align: center;
+}
+
+/* Logo */
+.forgot-card .logo {
+  width: 140px;
+  margin-bottom: 2px;
+}
+
+/* Título */
+.forgot-card h2 {
+  color: #2e7d32;
+  margin-bottom: 15px;
+  font-size: 30px;
+}
+
+/* Texto descriptivo */
+.forgot-card p {
+  color: #333;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+/* Campos */
+.input-field {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: rgba(46, 125, 50, 0.15);
+  color: #333;
+  font-size: 16px;
+}
+
+.input-field::placeholder {
+  color: #555;
+}
+
+/* Botón principal */
+.login-button {
+  width: 250px;
+  padding: 10px;
+  background-color: #388e3c;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-size: 20px;
+  transition: background-color 0.1s;
+  margin-top: 15px;
+}
+
+.login-button:hover {
+  background-color: #2e7d32;
+}
+
+/* Enlaces inferiores */
+.links {
+  margin-top: 15px;
+  font-size: 16px;
+}
+
+.link-green {
+  color: #2e7d32;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.link-green:hover {
+  text-decoration: underline;
+}
+
+/* Modal superpuesto */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* Contenido del modal */
+.modal-content {
+  background: rgb(255, 255, 255);
+  padding: 2rem;
+  border-radius: 10px;
+  text-align: center;
+  max-width: 350px;
+  animation: fadeIn 0.3s ease;
+  color: #333;
+}
+
+/* Ícono de check */
+.check-icon {
+  font-size: 60px;
+  color: #2e7d32;
+  margin-bottom: 10px;
+}
+
+/* Botón del modal */
+.modal-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 20px;
+  background-color: #2e7d32;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 0.1s;
+}
+
+.modal-button:hover {
+  background-color: #1b5e20;
+}
+
+/* Animación modal */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsividad */
+@media (max-width: 600px) {
+  .forgot-card {
+    width: 90%;
+    padding: 2.5rem;
+  }
+}

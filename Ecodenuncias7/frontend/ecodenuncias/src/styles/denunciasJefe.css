@@ -1,0 +1,142 @@
+.jd-container {
+  min-height: 100vh;
+  padding: 20px;
+  gap: 20px;
+}
+
+/* SIDEBAR */
+.jd-sidebar {
+  width: 200px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.jd-user {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.jd-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #ccc;
+  margin: auto;
+}
+
+.jd-menu button {
+  width: 100%;
+  margin: 6px 0;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  background: #e6f5e6;
+  cursor: pointer;
+}
+
+/* MAIN */
+.jd-main {
+  display: flex;
+  flex: 1;
+  border-radius: 15px;
+  padding: 20px;
+  gap: 30px;
+}
+
+/* HEADER */
+.jd-header h1 {
+  color: #1c7c35;
+  margin-bottom: 15px;
+  
+}
+
+/* CONTENEDOR DENUNCIA */
+.cont-denuncia {
+  background: rgba(255, 255, 255, 0.75);
+  padding: 30px;
+  border-radius: 10px;
+  width: 100%;
+}
+
+/* TABS */
+.jd-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.jd-tabs button {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid #1c7c35;
+  background: #eaf7ea;
+  cursor: pointer;
+}
+
+/* CONTENEDOR TARGETAS*/
+.cont-cards {
+  background-color: rgba(255, 255, 255, 0.80);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* CARDS */
+.jd-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.jd-card {
+  padding: 15px;
+  border-radius: 12px;
+  background: #f5f5f5;
+  font-size: 13px;
+}
+
+.jd-card h2 {
+  margin: 5px 0;
+}
+
+.jd-card ul {
+  padding-left: 15px;
+}
+
+.green { background: #dff5df; }
+.blue { background: #e1f0ff; }
+.red { background: #ffe0e0; }
+.total { background: #fff4d6; }
+
+.jd-chart {
+  height: 80px;
+  margin-top: 10px;
+  background: #ddd;
+  border-radius: 8px;
+  text-align: center;
+  line-height: 80px;
+}
+
+/* TABLE */
+.jd-table {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.jd-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.jd-table th {
+  background: #e6f5e6;
+  padding: 8px;
+}
+
+.jd-table td {
+  padding: 6px;
+  border-bottom: 1px solid #ddd;
+}
